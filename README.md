@@ -5,7 +5,7 @@ it flags 78% of fraud dollars in a year the rules were never designed on.
 
 ![Fraud Alert Queue dashboard](docs/dashboard.png)
 
-**Dashboard:** [Fraud Alert Queue on Tableau Public](TABLEAU_LINK)
+**Dashboard:** [Fraud Alert Queue on Tableau Public](https://public.tableau.com/views/FraudAlertQueue/FraudAlertQueue)
 
 | Transactions | Fraud | Signals | Recommended queue (2020 test year) | Fraud dollars flagged |
 |---|---|---|---|---|
