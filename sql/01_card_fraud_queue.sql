@@ -66,7 +66,7 @@ ORDER BY hour_of_day;
 CREATE TABLE card_scored AS
 SELECT *,
        (CASE WHEN amount >= 5 * card_avg_before                 THEN 2 ELSE 0 END)
-     + (CASE WHEN hour_of_day >= 22 OR hour_of_day <= 3         THEN 1 ELSE 0 END)
+     + (CASE WHEN hour_of_day >= 22 OR hour_of_day <= 3         THEN 1 ELSE 0 END)   -- night: 10 pm up to 3:59 am
      + (CASE WHEN category IN ('shopping_net','misc_net','grocery_pos') THEN 1 ELSE 0 END) AS risk_score
 FROM card_features;
 
@@ -74,7 +74,7 @@ FROM card_features;
 SELECT YEAR(txn_time)                                  AS yr,
        t.min_score,
        COUNT(*)                                         AS alerts,
-       ROUND(COUNT(*) / 365.0, 1)                       AS alerts_per_day,
+       ROUND(COUNT(*) / (CASE WHEN YEAR(txn_time) = 2020 THEN 366.0 ELSE 365.0 END), 1) AS alerts_per_day,  -- 2020 is a leap year
        SUM(is_fraud)                                    AS fraud_caught,
        ROUND(100 * AVG(is_fraud), 1)                    AS pct_alerts_that_are_fraud
 FROM card_scored
